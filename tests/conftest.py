@@ -1,8 +1,5 @@
-import sys
-from pathlib import Path
+import textwrap
 
-
-# Ensure repo root is on sys.path when running tests without installation.
-ROOT = Path(__file__).resolve().parents[1]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+def write_text(path, s: str):
+    path.write_text(textwrap.dedent(s).lstrip(), encoding="utf-8")
+    return path
